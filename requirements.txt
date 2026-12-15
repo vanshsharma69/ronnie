@@ -1,0 +1,14 @@
+PySide6-Essentials==6.9.3
+sounddevice==0.5.3
+faster-whisper==1.2.1
+numpy==2.2.6
+pywin32==311
+httpx==0.28.1
+pytest==8.4.2
+psutil==7.1.0
+mss==10.1.0
+pyautogui==0.9.54
+pywinauto==0.6.9
+google-auth-oauthlib==1.2.2
+pyinstaller==6.16.0
+piper-tts==1.9.1
