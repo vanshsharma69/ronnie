@@ -46,7 +46,7 @@ It runs **locally on your PC**. Voice recognition (Whisper) and speech (Piper) r
 
 1. Download the code: click **Code → Download ZIP** on GitHub and unzip it, or run:
    ```powershell
-   git clone https://github.com/<your-username>/ronnie.git
+   git clone https://github.com/vanshsharma69/ronnie.git
    cd ronnie
    ```
 2. Double-click **`run.cmd`** in the project folder.
