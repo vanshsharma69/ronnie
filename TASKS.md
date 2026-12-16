@@ -1,4 +1,4 @@
-# Open tasks (50)
+# Open tasks (65)
 
 Pick a task, open or comment on its GitHub issue so others know you're working on it, and send a PR. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
@@ -14,7 +14,7 @@ Each task has a difficulty: 🟢 good first issue · 🟡 medium · 🔴 hard. A
 4. 🟢 **[ci] Add a GitHub Actions workflow** that runs `ruff check` and `pytest -q` on `windows-latest` with Python 3.12 for every PR.
 5. 🟢 **[lint] Fix the 2 known lint warnings.** F841 in `tests/test_live.py` and E741 in `tests/test_web.py`.
 6. 🟢 **[docs] Write `docs/FAQ.md`.** Cover the most common setup questions: tray, mic permissions, Ollama, execution policy.
-7. 🟢 **[repo] Add issue templates and a PR template.** Bug report, feature request and new-language templates in `.github/`.
+7. ✅ ~~**[repo] Add issue templates and a PR template.**~~ Done, see `.github/`.
 8. 🟢 **[ui] Add tooltips** to every button in the chat panel and the Settings window.
 9. 🟢 **[i18n] Add more Hindi/Hinglish test phrases** to `tests/test_todos_voice.py` (dates, times, "parso", "agle somvar").
 10. 🟢 **[docs] Add a `CHANGELOG.md`** in Keep-a-Changelog format, starting from v0.3.0.
@@ -72,6 +72,29 @@ The goal is a hosted **Ronnie Cloud**, so anyone can use Ronnie from a browser o
 48. 🟡 **[cloud] Rate limiting, usage quotas and cost guardrails** per user, so the public demo can't run up an LLM bill.
 49. 🟡 **[cloud] Observability.** Structured logs, a `/metrics` endpoint for Prometheus, error tracking with Sentry, and an uptime check.
 50. 🔴 **[cloud] Mobile app (PWA first).** Make the web client installable on phones, with a voice button and reminder notifications.
+
+---
+
+## F. More good first issues (51–66)
+
+Small, self-contained tasks. Each one is a good first open-source PR and needs no deep knowledge of the codebase.
+
+51. 🟢 **[web] Add more website shortcuts.** Add entries to `SITES` in `app/web.py` (e.g. Gmail, Zomato, Swiggy, IRCTC, Myntra, Coursera, LeetCode, Notion, Canva) and a test in `tests/test_web.py` that `site_url()` returns them.
+52. 🟢 **[docs] Generate `docs/COMMANDS.md`.** Write `scripts/commands.py` that reads `TASKS` from `app/tasks.py` and prints a Markdown table of every built-in offline command and its example phrases.
+53. 🟢 **[i18n] More Hinglish phrases for built-in commands.** Add phrases like "screenshot lo", "time kya hua", "battery kitni hai" to the matching tasks in `app/tasks.py`, with tests.
+54. 🟢 **[feature] Flip a coin / roll a dice.** Add two offline tasks to `app/tasks.py` ("flip a coin", "roll a dice", "sikka uchhalo") with tests.
+55. 🟢 **[feature] Offline jokes.** "tell me a joke" picks from a small list of clean jokes in English and Hindi, no AI needed.
+56. 🟢 **[docs] Translate the README to Hindi** as `README.hi.md` and link it at the top of `README.md`.
+57. 🟢 **[ui] "About Ronnie" in Settings.** Show the version from `pyproject.toml`, the license and links to GitHub and the issues page.
+58. 🟢 **[feature] Currency conversion.** "convert 100 dollars to rupees" using the free Frankfurter API (no key), with a test that mocks the HTTP call.
+59. 🟢 **[docs] Record a demo GIF** of "play Kesariya on YouTube" and "open notepad and write a poem" for the README.
+60. 🟢 **[tests] Test every website shortcut.** One parametrized pytest that checks every `SITES` URL starts with `https://` and has no typos in the domain.
+61. 🟢 **[feature] "Open my GitHub repos" / "open my LinkedIn profile".** Let the user save their username once in Settings and open their own profile pages.
+62. 🟢 **[setup] Check free disk space in `scripts/setup.ps1`.** Warn before installing if there's less than 3 GB free.
+63. 🟢 **[docs] Add a "Troubleshooting the .exe" section** to `docs/INSTALLATION.md`: SmartScreen, antivirus false positives, missing VC++ runtime.
+64. 🟢 **[feature] "What can you do?"** Answer with a short list of example commands grouped by category, built from `TASKS`.
+65. 🟢 **[packaging] Add a winget manifest** draft (`packaging/winget/`) so Ronnie can later be installed with `winget install Ronnie`.
+66. 🟡 **[packaging] Code-sign the release.** Apply to [SignPath Foundation](https://signpath.org) (free for open source) and sign `Ronnie.exe` in the release workflow, so Windows SmartScreen stops warning and users can verify downloads.
 
 ---
 

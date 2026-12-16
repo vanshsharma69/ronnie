@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest a new command, tool or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should Ronnie do?
+      description: Give an example of what you would say, e.g. "open my last Zoom meeting link".
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful?
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to build this myself

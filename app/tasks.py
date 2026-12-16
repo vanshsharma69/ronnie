@@ -1773,10 +1773,10 @@ def youtube_choices(ctx, query):
     """ "play arijit singh songs": show YouTube's results in Brave, then ask which one."""
     from app import web
 
-    results = web.search_videos(query, 5)
-    if not results:
-        return web.play(ctx.gate, ctx.stop, query)
     web.open_url(ctx.gate, ctx.stop, web.youtube_url(query), f"YouTube search “{query}”")
+    results = web.search_videos(query, 5, ctx.stop)
+    if not results:
+        return f"Here are YouTube results for {query}. Pick one or tell me its name."
     web.LAST[:] = results
     options = tuple(
         Task(

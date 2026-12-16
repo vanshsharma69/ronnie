@@ -1,6 +1,6 @@
 # Contributing to Ronnie
 
-Thanks for helping! 🎉
+Thanks for helping! 🎉 Please follow our [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Getting started
 
@@ -26,6 +26,8 @@ Thanks for helping! 🎉
 - Add or update tests for behavior changes.
 - Never commit secrets, API keys, personal data, `models/`, `build/` or `dist/`.
 - Every action that touches the user's computer, accounts or screen must go through the permission system (`app/permissions.py`).
+- Never scrape or automate websites against their terms. Ronnie works through the user's own browser and asks before acting (see how `app/web.py` reads YouTube results).
+- Only add code, images, voices or models whose license lets them be redistributed under GPL-3.0, and list them in `THIRD_PARTY_NOTICES.md`.
 - Be kind in reviews.
 
 ## License

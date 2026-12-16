@@ -1,5 +1,6 @@
 """Offline Piper, cached bilingual voices, interruptible PCM playback."""
 
+import os
 import re
 import sys
 import threading
@@ -13,6 +14,40 @@ root = (
     else Path(__file__).resolve().parents[2]
 )
 _lock = threading.Lock()
+# The Hindi voice is CC BY-NC-SA 4.0 (non-commercial), so release builds don't ship it.
+# Each user downloads it on first use straight from the Piper voices project, like
+# scripts/voices.ps1 does for developers.
+DOWNLOADED = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "Ronnie" / "voices"
+SOURCES = {
+    "hi_IN-pratham-medium": "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
+    "hi/hi_IN/pratham/medium/hi_IN-pratham-medium",
+}
+
+
+def voice_path(name):
+    """The .onnx file of a Piper voice: bundled, already downloaded, or fetched now."""
+    for folder in (root / "models/voices", DOWNLOADED):
+        path = folder / (name + ".onnx")
+        if path.is_file() and Path(str(path) + ".json").is_file():
+            return path
+    if name not in SOURCES:
+        raise Notice("Piper voice files missing. Select Windows speech or run scripts/voices.ps1.")
+    import httpx
+
+    DOWNLOADED.mkdir(parents=True, exist_ok=True)
+    try:
+        for suffix in (".onnx.json", ".onnx"):
+            target = DOWNLOADED / (name + suffix)
+            part = target.with_name(target.name + ".part")
+            with httpx.stream("GET", SOURCES[name] + suffix, follow_redirects=True, timeout=60) as r:
+                r.raise_for_status()
+                with open(part, "wb") as f:
+                    for block in r.iter_bytes(1 << 16):
+                        f.write(block)
+            part.replace(target)
+    except (httpx.HTTPError, OSError):
+        raise Notice("Couldn't download the Hindi voice. Check the internet connection.")
+    return DOWNLOADED / (name + ".onnx")
 
 
 @lru_cache(maxsize=2)
@@ -50,11 +85,7 @@ def chunks(text, speed=0):
 
     options = SynthesisConfig(length_scale=max(0.65, 1.0 - speed * 0.045))
     for name, phrase in phrases(text):
-        path = root / "models/voices" / (name + ".onnx")
-        if not path.is_file():
-            raise Notice(
-                "Piper voice files missing. Select Windows speech or run scripts/voices.ps1."
-            )
+        path = voice_path(name)
         with _lock:
             output = load_voice(path).synthesize(phrase, options)
             for chunk in output:

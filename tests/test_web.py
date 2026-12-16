@@ -79,3 +79,57 @@ def test_router_runs_only_real_commands():
         assert router.route("x", {}, Mock(), threading.Event(), post) is None
     with patch.object(router, "decide", return_value=("", None)):
         assert router.route("tell me a joke", {}, Mock(), threading.Event(), post) is None
+
+
+def test_youtube_results_are_read_from_the_browser_not_downloaded():
+    import inspect
+    from app import web
+
+    source = inspect.getsource(web)
+    assert "httpx" not in source and "User-Agent" not in source  # no scraping (YouTube ToS)
+
+
+def test_screen_reader_length_is_stripped_from_titles():
+    from app import web
+
+    assert web._LENGTH.sub("", "Kesariya | Pritam 4 minutes, 28 seconds") == "Kesariya | Pritam"
+    assert web._LENGTH.sub("", "Mix 1 hour, 2 minutes") == "Mix"
+    assert web._WATCH.search("https://www.youtube.com/watch?v=BddP6PYo2gs")[1] == "BddP6PYo2gs"
+    assert not web._WATCH.search("https://www.youtube.com/watch?v=BddP6PYo2gs&list=RD123")
+
+
+def test_url_typed_into_tab_escapes_send_keys_modifiers():
+    from app import web
+
+    typed = web.literal_keys("https://www.youtube.com/results?search_query=arijit+singh+songs")
+    assert typed.endswith("arijit{+}singh{+}songs")
+    assert web.literal_keys("a(b)%") == "a{(}b{)}{%}"
+
+
+def test_results_skip_sponsored_buttons_and_keep_full_titles():
+    from unittest.mock import MagicMock, patch
+    from app import web
+
+    def link(text, video):
+        item = MagicMock()
+        item.window_text.return_value = text
+        item.iface_value.CurrentValue = f"https://www.youtube.com/watch?v={video}"
+        return item
+
+    window = MagicMock()
+    window.window_text.return_value = "lofi music - YouTube - Microsoft Edge"
+    window.descendants.return_value = [
+        link("Watch", "adadadadada"),
+        link("Watch", "aaaaaaaaaaa"),
+        link("Lofi beats 2 hours, 1 minute", "aaaaaaaaaaa"),
+        link("Rain sounds", "bbbbbbbbbbb"),
+    ]
+    with patch.object(web, "_browser_windows", return_value=[1]), patch(
+        "pywinauto.Desktop"
+    ) as desktop:
+        desktop.return_value.window.return_value = window
+        assert web._read_results("lofi music", 5) == [
+            ("aaaaaaaaaaa", "Lofi beats"),
+            ("bbbbbbbbbbb", "Rain sounds"),
+        ]
+        assert web._read_results("something else", 5) == []  # another tab's results

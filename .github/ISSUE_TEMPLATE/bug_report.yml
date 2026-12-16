@@ -1,0 +1,37 @@
+name: Bug report
+description: Something in Ronnie doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you say or click, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Ronnie version
+      placeholder: "v0.3.0 (Releases .exe) or git commit"
+  - type: dropdown
+    id: how
+    attributes:
+      label: How do you run Ronnie?
+      options: [Downloaded .exe, run.cmd / scripts, Built from source]
+  - type: dropdown
+    id: ai
+    attributes:
+      label: AI provider
+      options: [Offline, Ollama, ChatGPT via Codex]
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 23H2"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Paste the end of the log from %LOCALAPPDATA%\Ronnie (remove anything personal).
+      render: text

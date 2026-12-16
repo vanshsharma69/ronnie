@@ -1,4 +1,6 @@
-$ErrorActionPreference = 'Stop'
+# Native tools (pip, PyInstaller) write progress to stderr; Windows PowerShell 5.1 treats that
+# as a fatal error under 'Stop', so failures are detected with $LASTEXITCODE instead.
+$ErrorActionPreference = 'Continue'
 Set-Location (Split-Path $PSScriptRoot)
 $python = '.\.venv\Scripts\python.exe'
 & $python -m pytest -q
@@ -18,5 +20,9 @@ New-Item -Type Directory -Force dist/Ronnie/models | Out-Null
 if (Test-Path models/base/model.bin) {
     Copy-Item -LiteralPath models/base -Destination dist/Ronnie/models -Recurse -Force
 }
-Copy-Item -LiteralPath models/voices -Destination dist/Ronnie/models -Recurse -Force
+# Only the English voice is shipped. The Hindi voice is CC BY-NC-SA (non-commercial), so the
+# app downloads it for each user on first use instead of it being redistributed here.
+New-Item -Type Directory -Force dist/Ronnie/models/voices | Out-Null
+Remove-Item dist/Ronnie/models/voices/hi_IN-* -ErrorAction SilentlyContinue
+Copy-Item models/voices/en_US-ljspeech-medium.onnx* -Destination dist/Ronnie/models/voices -Force
 Write-Output 'Ready at dist\Ronnie\Ronnie.exe'

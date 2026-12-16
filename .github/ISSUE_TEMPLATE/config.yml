@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Pick a task to work on
+    url: https://github.com/vanshsharma69/ronnie/blob/main/TASKS.md
+    about: Browse the open tasks, from good first issues to the cloud version.

@@ -1,8 +1,17 @@
 [project]
 name = "ronnie-desktop"
 version = "0.3.0"
+description = "Free, open-source Skydive alternative for Windows: an AI desktop agent you control by voice or text (English, Hindi, Hinglish), running locally."
+readme = "README.md"
+license = "GPL-3.0-or-later"
+keywords = ["skydive alternative", "ai desktop agent", "computer use", "voice assistant", "windows", "ollama", "whisper", "piper", "hindi", "hinglish", "local ai"]
 requires-python = ">=3.12,<3.13"
 dynamic = ["dependencies"]
+
+[project.urls]
+Homepage = "https://github.com/vanshsharma69/ronnie"
+Download = "https://github.com/vanshsharma69/ronnie/releases/latest"
+Issues = "https://github.com/vanshsharma69/ronnie/issues"
 
 [tool.setuptools.dynamic]
 dependencies = {file = ["requirements.txt"]}

@@ -1,16 +1,63 @@
-# Ronnie — open-source desktop AI companion for Windows
+# Ronnie: a free, open-source Skydive alternative for Windows
 
-Ronnie is an animated AI character that sits on your Windows desktop. You can talk to it in **English, Hindi or Hinglish**, and it can chat, set reminders, explain what's on your screen, help with clipboard text, search the web and open apps. Each action asks for your permission first.
+**Talk to your PC and watch it happen.** Ronnie is a free, open-source AI desktop agent for Windows. You speak or type what you want, in **English, Hindi or Hinglish**, and Ronnie does it on your computer: it opens apps and websites, plays YouTube, clicks buttons, types text, sets reminders and explains what's on your screen. It asks your permission before every action.
 
-It runs **locally on your PC**. Voice recognition (Whisper) and speech (Piper) run on your machine. For the AI brain you can pick:
-
-- **Ollama**: free and fully local, no account needed.
-- **ChatGPT via Codex**: uses your existing ChatGPT sign-in, no API key.
-- **Offline**: basic commands only.
+[![Download for Windows](https://img.shields.io/badge/Download-Windows%20.exe-0078D6?logo=windows&logoColor=white)](https://github.com/vanshsharma69/ronnie/releases/latest)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Good first issues](https://img.shields.io/github/issues/vanshsharma69/ronnie/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/vanshsharma69/ronnie/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+[![Stars](https://img.shields.io/github/stars/vanshsharma69/ronnie?style=social)](https://github.com/vanshsharma69/ronnie)
 
 ![Ronnie on the desktop](docs/welcome.png)
 
-> **Status:** early alpha (v0.3). It works on the maintainer's machine. Help is welcome with testing on other machines and with the cloud version. See [TASKS.md](TASKS.md).
+> **Status:** early alpha (v0.3). It works on the maintainer's machine, and testers and contributors are welcome. See [Contributing](#contributing).
+
+---
+
+## Ronnie vs. ChatGPT Skydive
+
+On December 14, 2026 OpenAI launched **Skydive** in the ChatGPT desktop app: you tell your computer what to do by voice or text and it does it. Ronnie works on the same idea, but it is **free, open source, runs locally and is made for Windows**.
+
+| | **Ronnie** | ChatGPT Skydive |
+|---|---|---|
+| Platform | **Windows 10/11** | macOS |
+| Price | **Free** | Paid ChatGPT plan (Pro / Business Premium at launch) |
+| Source code | **Open source (GPL-3.0)** | Closed |
+| Runs locally | **Yes**: Whisper speech recognition, Piper voice and Ollama AI all run on your PC | No: streams your screen to OpenAI's model |
+| Works offline | **Yes**: built-in commands and local AI | Needs internet |
+| Voice and text control | Yes | Yes |
+| Languages | English, **Hindi, Hinglish** | See OpenAI |
+| Opens apps and sites, clicks, types | Yes, with a permission prompt for each step | Yes |
+| AI model | Your choice: Ollama (local), ChatGPT via Codex, or offline | OpenAI models |
+| Speed | Step by step, depends on your PC and model | Real-time, streams the screen |
+
+The Skydive column is based on OpenAI's announcement and press coverage at launch ([CNBC](https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html), [SiliconANGLE](https://siliconangle.com/2026/12/14/openai-launches-skydive-a-faster-real-time-way-for-chatgpt-to-operate-a-mac/), [Fast Company](https://www.fastcompany.com/91658001/openai-skydive-ai-model-release)) and may have changed since. Corrections are welcome as issues.
+
+Ronnie is an independent community project and is **not affiliated with, sponsored by or endorsed by OpenAI**. "Skydive" and "ChatGPT" are trademarks of OpenAI, used here only to name and compare products.
+
+---
+
+## Download (no Python needed)
+
+1. Go to **[Releases](https://github.com/vanshsharma69/ronnie/releases/latest)** and download `Ronnie-Windows-x64.zip`.
+2. Unzip it anywhere, open the `Ronnie` folder and double-click **`Ronnie.exe`**.
+3. If Windows SmartScreen says "Windows protected your PC", click **More info → Run anyway**. The app is not code-signed yet ([help wanted](TASKS.md)). Only download Ronnie from this repository's Releases page.
+
+Website commands open in **Brave, Chrome or Edge**, whichever is installed (Edge comes with Windows). The Hindi voice is downloaded from the [Piper voices project](https://huggingface.co/rhasspy/piper-voices) the first time Ronnie speaks Hindi. It is licensed for non-commercial use only, so it is not included in the download.
+
+### Try these right away (they work offline, no AI setup needed)
+
+| Say or type | What happens |
+|---|---|
+| `play Kesariya on YouTube` | Opens YouTube's results in your browser and plays the top video |
+| `open YouTube` / `open GitHub` | Opens the website |
+| `search YouTube for lofi music` | Opens YouTube search results |
+| `open notepad` / `open calculator` | Launches the app |
+| `remind me in 10 minutes to drink water` | Sets a reminder |
+| `what's the time` / `battery` | Answers straight away |
+| `25 times 4` | Calculator |
+| `take a screenshot` | Saves a screenshot |
+
+For multi-step jobs like *"open notepad and write a poem about rain"*, install [Ollama](https://ollama.com) (free) and say **"switch to Ollama"**. See [Setting up the AI](#setting-up-the-ai).
 
 ---
 
@@ -150,7 +197,7 @@ tests/            pytest suite and manual Windows probes
 
 ## Contributing
 
-There are **50 open tasks** in [TASKS.md](TASKS.md), from good first issues to taking Ronnie to the cloud. Read [CONTRIBUTING.md](CONTRIBUTING.md), pick a task, comment on its issue, and open a PR.
+There are **65 open tasks** (26 of them good first issues) in [TASKS.md](TASKS.md), from good first issues to taking Ronnie to the cloud. Read [CONTRIBUTING.md](CONTRIBUTING.md), pick a task, comment on its issue, and open a PR.
 
 More docs: [Architecture](docs/ARCHITECTURE.md) · [Voice](docs/VOICE_SYSTEM.md) · [Permissions](docs/PERMISSIONS.md) · [Privacy](docs/SECURITY_PRIVACY.md) · [Testing](docs/TESTING.md) · [Roadmap](docs/ROADMAP.md)
 

@@ -16,10 +16,10 @@ Includes developer tools. See THIRD_PARTY_NOTICES.md and licenses/.
 | cryptography | 51.0.1 | Apache-2.0 OR BSD-3-Clause |
 | ctranslate2 | 4.9.3 | MIT |
 | faster-whisper | 1.2.1 | MIT |
-| filelock | 4.5.3 | MIT |
+| filelock | 4.6.1 | MIT |
 | flatbuffers | 26.12.11 | Apache 2.0 |
 | fsspec | 2026.9.0 | BSD-3-Clause |
-| google-auth | 2.63.5 | Apache 2.0 |
+| google-auth | 2.63.7 | Apache 2.0 |
 | google-auth-oauthlib | 1.2.2 | Apache 2.0 |
 | h11 | 0.16.0 | MIT |
 | hf-xet | 1.8.2 | Apache-2.0 |
@@ -61,7 +61,7 @@ Includes developer tools. See THIRD_PARTY_NOTICES.md and licenses/.
 | pywin32 | 311 | PSF |
 | pywin32-ctypes | 0.2.3 | BSD-3-Clause |
 | pywinauto | 0.6.9 | BSD 3-clause |
-| PyYAML | 6.0.4 | MIT |
+| PyYAML | 6.0.5 | MIT |
 | requests | 2.34.2 | Apache-2.0 |
 | requests-oauthlib | 2.0.0 | ISC |
 | ruff | 0.14.0 | MIT License |
@@ -70,7 +70,7 @@ Includes developer tools. See THIRD_PARTY_NOTICES.md and licenses/.
 | six | 1.17.0 | MIT |
 | sounddevice | 0.5.3 | MIT |
 | tokenizers | 0.23.3 | Apache Software License |
-| tqdm | 4.70.1 | MPL-2.0 AND MIT |
+| tqdm | 4.70.2 | MPL-2.0 AND MIT |
 | truststore | 0.10.5 | MIT |
 | typing_extensions | 4.16.0 | PSF-2.0 |
-| urllib3 | 2.8.0 | MIT |
+| urllib3 | 2.8.1 | MIT |

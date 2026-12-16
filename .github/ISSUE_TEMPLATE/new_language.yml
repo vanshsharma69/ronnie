@@ -1,0 +1,16 @@
+name: New language
+description: Help Ronnie understand and speak another language
+labels: [i18n, enhancement]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: "Marathi"
+    validations:
+      required: true
+  - type: textarea
+    id: phrases
+    attributes:
+      label: Example phrases
+      description: A few everyday commands in this language with their English meaning.

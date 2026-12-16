@@ -1,6 +1,6 @@
 # Run via scripts/build.ps1
 from PyInstaller.utils.hooks import collect_all, collect_submodules, copy_metadata
-datas=[('assets/character/ronnie.png','assets/character'),('THIRD_PARTY_NOTICES.md','.'),('docs/DEPENDENCIES.md','docs')]
+datas=[('assets/character/ronnie.png','assets/character'),('THIRD_PARTY_NOTICES.md','.'),('LICENSE','.'),('docs/DEPENDENCIES.md','docs')]
 binaries=[]
 datas.append(('licenses','licenses'))
 hidden=['win32timezone','win32cred','pyautogui._pyautogui_win','comtypes.stream','comtypes.persist','comtypes.typeinfo']
