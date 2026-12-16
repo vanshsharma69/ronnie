@@ -5,7 +5,8 @@ Needs the GitHub CLI, signed in: `winget install GitHub.cli`, then `gh auth logi
     python scripts/create_issues.py --dry-run   # show what would be created
     python scripts/create_issues.py             # create the issues
 
-Tasks whose title already exists as an issue are skipped, so it is safe to run again.
+Issues are titled "[area] Title". A task whose title already exists as an issue, open or
+closed, with or without the "[area]" prefix, is skipped, so it is safe to run again.
 """
 
 import json
@@ -20,7 +21,7 @@ COLORS = {"good first issue": "7057ff", "medium": "fbca04", "hard": "d93f0b"}
 
 
 def gh(*args):
-    return subprocess.run(["gh", *args], check=True, capture_output=True, text=True).stdout
+    return subprocess.run(["gh", *args], check=True, capture_output=True, text=True, encoding="utf-8").stdout
 
 
 def tasks(path):
@@ -38,7 +39,7 @@ def main():
     existing = set()
     if not dry:
         issues = json.loads(gh("issue", "list", "--state", "all", "--limit", "500", "--json", "title"))
-        existing = {issue["title"] for issue in issues}
+        existing = {re.sub(r"^\[[\w-]+\] ", "", i["title"]).rstrip(".") for i in issues}
         labels = {label for _, level, area, _, _ in found for label in (level, area, "help wanted")}
         for label in sorted(labels):
             gh("label", "create", label, "--force", "--color", COLORS.get(label, "c5def5"))
@@ -56,7 +57,7 @@ def main():
             print(f"create #{number} [{level}, {area}] {title}")
             continue
         labels = ",".join([level, area, "help wanted"])
-        gh("issue", "create", "--title", title, "--body", body, "--label", labels)
+        gh("issue", "create", "--title", f"[{area}] {title}", "--body", body, "--label", labels)
         print(f"made   #{number} {title}")
 
 
