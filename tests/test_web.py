@@ -12,7 +12,11 @@ def ctx(**cfg):
 
 def web_call(said):
     """(kind, value) of the web action a phrase triggers, or None."""
-    with patch.object(tasks, "web_action", side_effect=lambda c, k, v, l="": (k, v)):
+
+    def fake_web_action(ctx_, kind, value, label=""):
+        return (kind, value)
+
+    with patch.object(tasks, "web_action", side_effect=fake_web_action):
         p = tasks.patterns(tasks.clean(said), ctx())
         return p() if p else None
 

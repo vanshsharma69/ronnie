@@ -104,7 +104,6 @@ def test_actions_ask_once_per_session_and_use_own_words_with_ollama():
 
 def test_declining_control_keeps_the_conversation_going():
     said = iter(["save it for me", "what's this", "stop"])
-    r = None
     gate_calls = []
 
     def check(category, *a, **k):
