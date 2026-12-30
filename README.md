@@ -158,6 +158,8 @@ Keep the whole `dist\Ronnie` folder together (`_internal` and `models` included)
 
 ## Troubleshooting
 
+See the [setup FAQ](docs/FAQ.md) for step-by-step checks for startup, microphone input, Ollama and PowerShell.
+
 | Problem | Fix |
 |---|---|
 | `py` is not recognized | Install Python 3.12 from python.org with the *py launcher* option ticked |
