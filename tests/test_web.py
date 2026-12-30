@@ -1,9 +1,57 @@
 import threading
 from unittest.mock import Mock, patch
+from urllib.parse import urlsplit
 
 import pytest
 
 from app import tasks, web
+
+
+SITE_HOSTS = {
+    "youtube": "www.youtube.com",
+    "youtube music": "music.youtube.com",
+    "google": "www.google.com",
+    "google maps": "maps.google.com",
+    "maps": "maps.google.com",
+    "google drive": "drive.google.com",
+    "drive": "drive.google.com",
+    "google docs": "docs.google.com",
+    "google sheets": "sheets.google.com",
+    "google calendar": "calendar.google.com",
+    "calendar": "calendar.google.com",
+    "google translate": "translate.google.com",
+    "translate": "translate.google.com",
+    "chatgpt": "chatgpt.com",
+    "chat gpt": "chatgpt.com",
+    "claude": "claude.ai",
+    "github": "github.com",
+    "stack overflow": "stackoverflow.com",
+    "stackoverflow": "stackoverflow.com",
+    "wikipedia": "www.wikipedia.org",
+    "instagram": "www.instagram.com",
+    "facebook": "www.facebook.com",
+    "twitter": "x.com",
+    "x": "x.com",
+    "linkedin": "www.linkedin.com",
+    "reddit": "www.reddit.com",
+    "netflix": "www.netflix.com",
+    "prime video": "www.primevideo.com",
+    "hotstar": "www.hotstar.com",
+    "jiohotstar": "www.hotstar.com",
+    "spotify": "open.spotify.com",
+    "amazon": "www.amazon.in",
+    "flipkart": "www.flipkart.com",
+    "news": "news.google.com",
+    "google news": "news.google.com",
+    "weather": "www.google.com",
+}
+
+
+@pytest.mark.parametrize("name", sorted(web.SITES.keys() | SITE_HOSTS.keys()))
+def test_site_shortcut_uses_expected_https_host(name):
+    url = urlsplit(web.SITES[name])
+    assert url.scheme == "https"
+    assert url.netloc == SITE_HOSTS[name]
 
 
 def ctx(**cfg):
